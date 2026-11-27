@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { Alert } from "@/components/ui/icons";
 import { api, triggerSave } from "@/lib/api-client";
 import type { JobProgress, MediaInfo } from "@/lib/downloader/types";
 import { guessPlatform } from "@/lib/format";
+import type { IncomingLink } from "@/lib/share";
 
 import { FormatPicker } from "./FormatPicker";
 import { JobPanel } from "./JobPanel";
@@ -22,7 +23,7 @@ interface ActiveJob {
 }
 
 /** Onglet Vidéo : lien → aperçu → format → suivi → fichier. */
-export function VideoDownloader() {
+export function VideoDownloader({ incoming = null }: { incoming?: IncomingLink | null }) {
   const [url, setUrl] = useState("");
   const [inspecting, setInspecting] = useState(false);
   const [info, setInfo] = useState<MediaInfo | null>(null);
@@ -47,6 +48,19 @@ export function VideoDownloader() {
   }, []);
 
   useEffect(() => () => closeEvents(), []);
+
+  // Lien partagé depuis une autre app : on le saisit et on lance l'analyse.
+  const onIncoming = useEffectEvent((link: IncomingLink) => {
+    setUrl(link.url);
+    void inspect(link.url);
+  });
+  useEffect(() => {
+    if (!incoming) return;
+    // Différé d'un tick et annulé au démontage : une seule analyse, même quand le mode strict
+    // de React exécute l'effet deux fois en développement.
+    const timer = setTimeout(() => onIncoming(incoming), 0);
+    return () => clearTimeout(timer);
+  }, [incoming]);
 
   // Amener le résultat à l'écran : l'aperçu à son arrivée, puis le panneau de suivi.
   const resultRef = useRef<HTMLDivElement>(null);

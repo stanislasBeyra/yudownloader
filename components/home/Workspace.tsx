@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { VideoDownloader } from "@/components/downloader/Downloader";
 import { ImageDownloader } from "@/components/images/ImageDownloader";
 import { Film, Picture } from "@/components/ui/icons";
+import { replaceLocation, useHash, useSharedLink } from "@/lib/location-store";
 
 type Tab = "video" | "image";
 
@@ -32,20 +33,20 @@ const COPY: Record<Tab, { word: string; rest: string; lead: string }> = {
  * vidéo en cours continue pendant qu'on parcourt des images, et inversement.
  */
 export function Workspace() {
-  const [tab, setTab] = useState<Tab>("video");
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ video: null, image: null });
 
   // L'onglet est gardé dans l'adresse (#image) : un rechargement ou un favori y ramène.
+  const tab: Tab = useHash() === "#image" ? "image" : "video";
+
+  // Un lien partagé depuis une autre app (?url=… ou ?text=…) ouvre le bon onglet et lance
+  // l'analyse ; on retire ensuite les paramètres de l'adresse pour qu'un rechargement ne la relance pas.
+  const incoming = useSharedLink();
   useEffect(() => {
-    const fromHash = () => setTab(window.location.hash === "#image" ? "image" : "video");
-    fromHash();
-    window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
-  }, []);
+    if (incoming && window.location.search) replaceLocation(incoming.tab === "image" ? "/#image" : "/");
+  }, [incoming]);
 
   function select(next: Tab, focus = false) {
-    setTab(next);
-    window.history.replaceState(null, "", next === "image" ? "#image" : window.location.pathname);
+    replaceLocation(next === "image" ? "#image" : window.location.pathname);
     if (focus) tabRefs.current[next]?.focus();
   }
 
@@ -103,10 +104,10 @@ export function Workspace() {
       </section>
 
       <div id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden={tab !== "video"}>
-        <VideoDownloader />
+        <VideoDownloader incoming={incoming?.tab === "video" ? incoming.link : null} />
       </div>
       <div id="panel-image" role="tabpanel" aria-labelledby="tab-image" hidden={tab !== "image"}>
-        <ImageDownloader />
+        <ImageDownloader incoming={incoming?.tab === "image" ? incoming.link : null} />
       </div>
     </main>
   );

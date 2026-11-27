@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 
 import { UrlBar } from "@/components/downloader/UrlBar";
 import { Alert, ArrowDown } from "@/components/ui/icons";
 import { api, triggerSave } from "@/lib/api-client";
 import type { ScanResult } from "@/lib/images/types";
+import type { IncomingLink } from "@/lib/share";
 
 import { ImageTile, type TileState } from "./ImageTile";
 
@@ -14,7 +15,7 @@ import { ImageTile, type TileState } from "./ImageTile";
  * un lien direct vers une image → cette image seule.
  * Une image sélectionnée part telle quelle, plusieurs partent dans un ZIP.
  */
-export function ImageDownloader() {
+export function ImageDownloader({ incoming = null }: { incoming?: IncomingLink | null }) {
   const [url, setUrl] = useState("");
   const [scanning, setScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,6 +31,18 @@ export function ImageDownloader() {
   useEffect(() => {
     if (result) resultRef.current?.scrollIntoView({ block: "start" });
   }, [result]);
+
+  // Lien partagé depuis une autre app : on le saisit et on lance l'analyse.
+  const onIncoming = useEffectEvent((link: IncomingLink) => {
+    setUrl(link.url);
+    void scan(link.url);
+  });
+  useEffect(() => {
+    if (!incoming) return;
+    // Différé d'un tick et annulé au démontage : une seule analyse, même en mode strict.
+    const timer = setTimeout(() => onIncoming(incoming), 0);
+    return () => clearTimeout(timer);
+  }, [incoming]);
 
   useEffect(() => {
     if (!notice) return;
