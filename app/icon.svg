@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- YouDownloader : flèche de téléchargement dans une pastille, noir et blanc -->
-  <rect width="512" height="512" rx="112" fill="#09090a"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="#f3f3f1" stroke-width="22" opacity=".22"/>
-  <path d="M256 150v170M188 254l68 68 68-68" fill="none" stroke="#f3f3f1" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M180 372h152" fill="none" stroke="#f3f3f1" stroke-width="34" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="YouDownloader">
+  <title>YouDownloader</title>
+  <!-- Favicon : version « petite taille » du symbole (fente élargie pour rester lisible à 16 px).
+       Noir sur onglet clair, blanc sur onglet sombre. -->
+  <style>
+    path { fill: #09090a; }
+    @media (prefers-color-scheme: dark) { path { fill: #f3f3f1; } }
+  </style>
+  <path d="M40 105A88 88 0 0 1 216 105H166L128 143L90 105Z"/>
+  <path d="M40 151H90L128 189L166 151H216A88 88 0 0 1 40 151Z"/>
 </svg>

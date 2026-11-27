@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="YouDownloader">
+  <title>YouDownloader</title>
+  <!-- Icône d'app « any » : tuile arrondie (rayon 22 %), symbole à 64 %, légèrement remonté (centrage optique). -->
+  <rect width="256" height="256" rx="56" fill="#09090a"/>
+  <g transform="translate(128 126) scale(.64) translate(-128 -128)" fill="#f3f3f1">
+    <path d="M36 111A92 92 0 0 1 220 111H168L128 151L88 111Z"/>
+    <path d="M36 145H88L128 185L168 145H220A92 92 0 0 1 36 145Z"/>
+  </g>
+</svg>

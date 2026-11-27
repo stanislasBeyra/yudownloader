@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { Moon, Refresh, Sun } from "@/components/ui/icons";
+import { LogoSymbol } from "@/components/ui/Logo";
 import { api } from "@/lib/api-client";
 import { setPrefs, useResolvedTheme } from "@/lib/preferences";
 
@@ -54,10 +55,11 @@ export function SiteHeader() {
       <header className="nav-wrap site-header">
         <nav className="nav glass pill" aria-label="Barre principale">
           <a href="#contenu" className="brand" aria-label="YouDownloader, accueil">
-            <span className="mono" aria-hidden="true">
-              YD
+            <LogoSymbol size={34} className="pg-logo" />
+            <span className="pg-brand-name">
+              <span className="light">You</span>
+              <span className="bold">Downloader</span>
             </span>
-            <span>YouDownloader</span>
           </a>
 
           <div className="nav-actions">

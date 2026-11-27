@@ -131,6 +131,12 @@ p.pg-swap { display: block; }
 .pg-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: pg-rot .8s linear infinite; }
 @keyframes pg-rot { to { transform: rotate(360deg); } }
 
+/* Logo de l'en-tête : symbole + nom au contraste 300 / 600 (fichiers maîtres dans brand/) */
+.pg-logo { flex: none; color: var(--fg); margin-left: 2px; }
+.pg-brand-name { font-size: 15.5px; letter-spacing: -.015em; }
+.pg-brand-name .light { font-weight: 300; }
+@media (max-width: 380px) { .pg-brand-name .light { display: none; } }
+
 .pg-engine { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .pg-engine-label { display: none; } }
 

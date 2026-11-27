@@ -15,6 +15,14 @@ Le serveur se présente honnêtement comme « YouDownloader ». Se faire passer 
 
 Il ne trouve pas les images ajoutées par JavaScript après l'affichage (défilement infini, sites construits entièrement côté client), ni les images intégrées en `data:`. Les sites qui exigent une connexion, comme Instagram, Facebook ou Pinterest, ou qui bloquent les robots, comme Unsplash, ne livrent pas leurs images par cette méthode.
 
+## Sur téléphone (PWA)
+
+L'application s'installe comme une app : sur iPhone, avec Partager puis « Sur l'écran d'accueil » ; sur Android, avec le menu ⋮ puis « Installer l'application ». L'installation demande un site en HTTPS, ce que Dokploy fournit.
+
+Sur Android, une fois l'app installée, on peut lui envoyer un lien depuis n'importe quelle app (YouTube, TikTok, navigateur) via « Partager », puis YouDownloader. Elle ouvre le bon onglet et lance l'analyse. L'iPhone ne permet pas ce partage vers une app web.
+
+Le logo, ses variantes et ses règles d'usage sont dans [`brand/`](brand/README.md).
+
 ## Prérequis
 
 - Node.js 20 ou plus récent
