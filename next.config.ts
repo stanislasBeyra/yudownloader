@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // youtube-dl-exec localise son binaire via __dirname : il ne doit pas être bundlé.
+  serverExternalPackages: ["youtube-dl-exec"],
   partialPrefetching: true,
   turbopack: {
     rules: {

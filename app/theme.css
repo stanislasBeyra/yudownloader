@@ -1,0 +1,48 @@
+/* Thème Glass généré par make_theme.py — accent neutre (noir et blanc) — police Poppins */
+:root {
+  --font: var(--font-poppins), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --bg: #09090a;
+  --fg: #f3f3f1;
+  --muted: rgba(243, 243, 241, 0.64);
+  --faint: rgba(243, 243, 241, 0.5);
+  --ink: #f3f3f1;
+  --on-ink: #09090a;
+  --orb-a: rgba(255, 255, 255, .17);
+  --orb-b: rgba(170, 176, 188, .13);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #e9e9e6;
+    --fg: #0e0e10;
+    --muted: rgba(14, 14, 16, 0.68);
+    --faint: rgba(14, 14, 16, 0.56);
+    --ink: #0e0e10;
+    --on-ink: #f3f3f1;
+    --orb-a: rgba(255, 255, 255, .95);
+    --orb-b: rgba(110, 116, 128, .2);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #e9e9e6;
+  --fg: #0e0e10;
+  --muted: rgba(14, 14, 16, 0.68);
+  --faint: rgba(14, 14, 16, 0.56);
+  --ink: #0e0e10;
+  --on-ink: #f3f3f1;
+  --orb-a: rgba(255, 255, 255, .95);
+  --orb-b: rgba(110, 116, 128, .2);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #09090a;
+  --fg: #f3f3f1;
+  --muted: rgba(243, 243, 241, 0.64);
+  --faint: rgba(243, 243, 241, 0.5);
+  --ink: #f3f3f1;
+  --on-ink: #09090a;
+  --orb-a: rgba(255, 255, 255, .17);
+  --orb-b: rgba(170, 176, 188, .13);
+  color-scheme: dark;
+}
